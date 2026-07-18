@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: superb-austin-ac4b8b705c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: superb-austin-ac4b8b705c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

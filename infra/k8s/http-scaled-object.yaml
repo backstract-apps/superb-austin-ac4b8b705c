@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: superb-austin-ac4b8b705c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-5f5b29-coll-d0c034bb074248d5b17f59d95d0373b0/ # e.g. /infallible-naveen-... superb-austin-ac4b8b705c/
+  scaleTargetRef:
+    name: superb-austin-ac4b8b705c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: superb-austin-ac4b8b705c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
